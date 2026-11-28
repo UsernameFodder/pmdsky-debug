@@ -2656,7 +2656,7 @@ struct current_status_icons {
     // 0x0: The two halves of status_icon_flags, except only one bit will be active at a time
     // in both taken together.
     uint32_t current_status_icon[2];
-    uint32_t countdown_until_icon_change; // 0xC
+    uint32_t frames_until_icon_change; // 0xC
 };
 ASSERT_SIZE(struct current_status_icons, 12);
 
