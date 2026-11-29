@@ -61,7 +61,9 @@ overlay29:
       address:
         EU: 0x22DDE58
       description: |-
-        Animates all status icons of the given type.
+        Animates all status icons of the given type on the bottom screen.
+        
+        Top screen animation is handled separately in DisplayStatusIcon.
         
         r0: status icon type
         r1: unused
