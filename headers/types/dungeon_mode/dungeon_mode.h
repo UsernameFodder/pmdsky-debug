@@ -733,7 +733,7 @@ struct entity {
     // 0x26: Unique index for each monster that spawns. Starts at 0xA for the leader, and each
     // subsequent monster to spawn is assigned the next number (0xB, 0xC, ...)
     uint16_t spawn_genid;
-    undefined field_0x28;
+    bool playing_attack_anim; // 0x28: Whether an attack animation is playing on the monster
     undefined field_0x29;
     undefined field_0x2a;
     undefined field_0x2b;
@@ -741,8 +741,7 @@ struct entity {
     uint16_t sprite_index; // 0xA8
     undefined field_0xaa;
     undefined field_0xab;
-    undefined field_0xac;
-    undefined field_0xad;
+    undefined2 field_0xac;
     uint8_t animation_group_id;        // 0xAE
     uint8_t animation_group_id_mirror; // 0xAF
     uint8_t animation_id;              // 0xB0

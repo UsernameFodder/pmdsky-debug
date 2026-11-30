@@ -37,6 +37,7 @@ struct live_effect* GetLiveEffect(int unique_id);
 bool DisplayEffect(struct live_effect* effect, struct vec2_16* camera_pos);
 bool ScreenEffectActive(enum screen screen);
 bool BlockingAnimationInProgress(int unique_id);
+int8_t GetAttackAnimationId(enum monster_id monster_id, enum move_id move_id);
 bool IsBlizzardTailwindOrPowderSnow(enum move_id move_id);
 bool IsWanOrWat(enum effect_file_type effect_file_type);
 bool IsScreenOrWba(enum effect_file_type effect_file_type);
