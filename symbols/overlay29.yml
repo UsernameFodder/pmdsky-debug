@@ -44,7 +44,6 @@ overlay29:
         r0: monster_status_icon_info struct pointer
         r1: 1 to display a center status icon (i.e. freeze only), 0 for head
         r2: camera_pixel_pos
-        return: status icon
     - name: DisplayBottomScreenStatusIcon
       address:
         EU: 0x22DD9E4
