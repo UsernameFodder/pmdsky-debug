@@ -350,6 +350,15 @@ overlay10:
         
         r0: unique id of animation
         return: bool
+    - name: GetAttackAnimationId
+      address:
+        EU: 0x22C037C
+      description: |-
+        Returns the animation id to use for a monster's attack animation.
+        
+        r0: monster id
+        r1: move id
+        return: animation id
     - name: IsBlizzardTailwindOrPowderSnow
       address:
         EU: 0x22C072C
