@@ -4492,6 +4492,60 @@ arm9:
         Note: unverified, ported from Irdkwia's notes
         
         r0: waza_id
+    - name: InitAudioCooldowns
+      address:
+        EU: 0x2017B04
+        NA: 0x2017A68
+        JP: 0x2017AC0
+      description: No params.
+    - name: UpdateAudioCooldowns
+      address:
+        EU: 0x2017B1C
+        NA: 0x2017A80
+        JP: 0x2017AD8
+      description: No params.
+    - name: StopAllAudio
+      address:
+        EU: 0x2017B4C
+        NA: 0x2017AB0
+        JP: 0x2017B08
+      description: No params.
+    - name: FadeOutAllAudio
+      address:
+        EU: 0x2017B68
+        NA: 0x2017ACC
+        JP: 0x2017B24
+      description: "r0: fade-out frames"
+    - name: GetPlayingBgmIdVeneer
+      address:
+        EU: 0x2017B9C
+        NA: 0x2017B00
+        JP: 0x2017B58
+      description: |-
+        Likely a linker-generated veneer for GetPlayingBgmId.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        returns: playing background music ID
+    - name: IsBgmOverVeneer
+      address:
+        EU: 0x2017BA8
+        NA: 0x2017B0C
+        JP: 0x2017B64
+      description: |-
+        Likely a linker-generated veneer for IsBgmOver.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        returns: true if the background music is over
+    - name: IsBgmPlaying
+      address:
+        EU: 0x2017BB4
+        NA: 0x2017B18
+        JP: 0x2017B70
+      description: |-
+        r0: background music ID
+        returns: true if background music is playing
     - name: PlayBgmByIdVeneer
       address:
         EU: 0x2017BF4
@@ -4516,6 +4570,106 @@ arm9:
         r0: Music ID
         r1: (?) Stored on byte 8 on the struct passed to SendAudioCommand
         r2: Volume (0-255)
+    - name: StopBgmCommandVeneer
+      address:
+        EU: 0x2017C0C
+        NA: 0x2017B70
+        JP: 0x2017BC8
+      description: |-
+        Likely a linker-generated veneer for StopBgmCommand.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: FadeOutBgmVeneer
+      address:
+        EU: 0x2017C18
+        NA: 0x2017B7C
+        JP: 0x2017BD4
+      description: |-
+        Likely a linker-generated veneer for FadeOutBgm.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: fade-out frames
+    - name: ChangeBgmVolumeVeneer
+      address:
+        EU: 0x2017C24
+        NA: 0x2017B88
+        JP: 0x2017BE0
+      description: |-
+        Likely a linker-generated veneer for ChangeBgmVolume.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: fade frames
+        r1: volume
+    - name: IsBgm2Playing
+      address:
+        EU: 0x2017C30
+        NA: 0x2017B94
+        JP: 0x2017BEC
+      description: |-
+        r0: background music ID
+        returns: true if background music 2 is playing
+    - name: PlayBgm2ByIdVeneer
+      address:
+        EU: 0x2017C70
+        NA: 0x2017BD4
+        JP: 0x2017C2C
+      description: |-
+        Likely a linker-generated veneer for PlayBgm2ById.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: background music ID
+    - name: PlayBgm2ByIdVolumeVeneer
+      address:
+        EU: 0x2017C7C
+        NA: 0x2017BE0
+        JP: 0x2017C38
+      description: |-
+        Likely a linker-generated veneer for PlayBgm2ByIdVolume.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: background music ID
+        r1: fade-in frames
+        r2: volume
+    - name: StopBgm2CommandVeneer
+      address:
+        EU: 0x2017C88
+        NA: 0x2017BEC
+        JP: 0x2017C44
+      description: |-
+        Likely a linker-generated veneer for StopBgm2Command.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: FadeOutBgm2Veneer
+      address:
+        EU: 0x2017C94
+        NA: 0x2017BF8
+        JP: 0x2017C50
+      description: |-
+        Likely a linker-generated veneer for FadeOutBgm2.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: fade-out frames
+    - name: ChangeBgm2VolumeVeneer
+      address:
+        EU: 0x2017CA0
+        NA: 0x2017C04
+        JP: 0x2017C5C
+      description: |-
+        Likely a linker-generated veneer for ChangeBgm2Volume.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: fade frames
+        r1: volume
     - name: IsMePlaying
       address:
         EU: 0x2017CAC
@@ -4527,7 +4681,53 @@ arm9:
         
         r0: ME_id
         return: 1 if that ME is playing, 0 if not.
+    - name: PlayMeByIdVeneer
+      address:
+        EU: 0x2017CEC
+        NA: 0x2017C50
+        JP: 0x2017CA8
+      description: |-
+        Likely a linker-generated veneer for PlayMeById.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: ME ID
+    - name: StopMeCommandVeneer
+      address:
+        EU: 0x2017CF8
+        NA: 0x2017C5C
+        JP: 0x2017CB4
+      description: |-
+        Likely a linker-generated veneer for StopMeCommand.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: IsSeActiveWrapper
+      address:
+        EU: 0x2017D04
+        NA: 0x2017C68
+        JP: 0x2017CC0
+      description: |-
+        Wrapper around IsSeActiveVeneer.
+        
+        r0: sound effect ID
+        returns: True if the sound effect is active.
+    - name: PlaySeByIdVolumeVeneer
+      address:
+        EU: 0x2017D10
+        NA: 0x2017C74
+        JP: 0x2017CCC
+      description: |-
+        Likely a linker-generated veneer for PlaySeByIdVolume.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: Sound effect ID
+        r1: Volume (0-255)
     - name: PlaySeByIdVolumeWrapper
+      aliases:
+        - PlaySeById
       address:
         EU: 0x2017D1C
         NA: 0x2017C80
@@ -4536,15 +4736,113 @@ arm9:
         Wrapper for PlaySeByIdVolume with 0x100 as the volume.
         
         r0: Sound effect ID
+    - name: PlaySeByIdFullSpecVeneer
+      address:
+        EU: 0x2017D2C
+        NA: 0x2017C90
+        JP: 0x2017CE8
+      description: |-
+        Likely a linker-generated veneer for PlaySeByIdFullSpec.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: sound effect ID
+        r1: fade frames
+        r2: volume
+        r3: pan
+    - name: ChangeSeVolumeVeneer
+      address:
+        EU: 0x2017D38
+        NA: 0x2017C9C
+        JP: 0x2017CF4
+      description: |-
+        Likely a linker-generated veneer for ChangeSeVolume.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: sound effect ID
+        r1: fade frames
+        r2: volume
+    - name: ChangeSePanVeneer
+      address:
+        EU: 0x2017D44
+        NA: 0x2017CA8
+        JP: 0x2017D00
+      description: |-
+        Likely a linker-generated veneer for ChangeSePan.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: sound effect ID
+        r1: fade frames
+        r2: pan
+    - name: StopSeCommandVeneer
+      address:
+        EU: 0x2017D50
+        NA: 0x2017CB4
+        JP: 0x2017D0C
+      description: |-
+        Likely a linker-generated veneer for StopSeCommand.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: sound effect ID
+    - name: FadeOutSeVeneer
+      address:
+        EU: 0x2017D5C
+        NA: 0x2017CC0
+        JP: 0x2017D18
+      description: |-
+        Likely a linker-generated veneer for FadeOutSe.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: sound effect ID
+        r1: fade-out frames
     - name: PlaySeVolumeWrapper
+      aliases:
+        - PlayUiSound
       address:
         EU: 0x2017D68
         NA: 0x2017CCC
         JP: 0x2017D24
       description: |-
-        Wrapper for PlaySeVolume. Takes an index and uses it to determine the ID of the sound to play.
+        Plays one of the eight UI sounds in UI_SOUND_IDS at full volume. Mainly menu-based sounds like accepting option, cancelling menu, etc.
         
-        r0: Index
+        r0: Index of the sound in UI_SOUND_IDS to play.
+    - name: PlayTextRevealSound
+      address:
+        EU: 0x2017D88
+        NA: 0x2017CEC
+        JP: 0x2017D44
+      description: |-
+        Probably plays the 'text-reveal sound' in dialog with a cooldown as rate limit.
+        
+        No params.
+    - name: InitMusicCommandState
+      address:
+        EU: 0x2017DBC
+        NA: 0x2017D20
+        JP: 0x2017D78
+      description: No params.
+    - name: GetPlayingBgmId
+      address:
+        EU: 0x2017E1C
+        NA: 0x2017D80
+        JP: 0x2017DD8
+      description: "returns: playing background music ID"
+    - name: GetRequestedBgmId
+      address:
+        EU: 0x2017E50
+        NA: 0x2017DB4
+        JP: 0x2017E0C
+      description: "returns: requested background music ID"
+    - name: IsBgmOver
+      address:
+        EU: 0x2017E84
+        NA: 0x2017DE8
+        JP: 0x2017E40
+      description: "returns: true if the background music is over"
     - name: PlayBgmById
       address:
         EU: 0x2017E90
@@ -4578,6 +4876,84 @@ arm9:
         Stops the BGM that is being currently played by calling SendAudioCommand.
         
         No params.
+    - name: FadeOutBgm
+      address:
+        EU: 0x2017FC4
+        NA: 0x2017F28
+        JP: 0x2017F80
+      description: "r0: fade-out frames"
+    - name: ChangeBgmVolume
+      address:
+        EU: 0x2018000
+        NA: 0x2017F64
+        JP: 0x2017FBC
+      description: |-
+        r0: fade frames
+        r1: volume
+    - name: PollBgmSignalVeneer
+      address:
+        EU: 0x201804C
+        NA: 0x2017FB0
+        JP: 0x2018008
+      description: |-
+        Likely a linker-generated veneer for PollBgmSignal.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        returns: true if there is a pending BGM signal or BGM is inactive, false otherwise.
+    - name: GetPlayingBgm2Id
+      address:
+        EU: 0x2018058
+        NA: 0x2017FBC
+        JP: 0x2018014
+      description: "returns: playing background music ID 2 ID"
+    - name: GetRequestedBgm2Id
+      address:
+        EU: 0x201808C
+        NA: 0x2017FF0
+        JP: 0x2018048
+      description: "returns: requested background music ID 2 ID"
+    - name: PlayBgm2ById
+      address:
+        EU: 0x20180C0
+        NA: 0x2018024
+        JP: 0x201807C
+      description: "r0: background music ID"
+    - name: PlayBgm2ByIdVolume
+      address:
+        EU: 0x201813C
+        NA: 0x20180A0
+        JP: 0x20180F8
+      description: |-
+        r0: background music ID
+        r1: fade-in frames
+        r2: volume
+    - name: StopBgm2Command
+      address:
+        EU: 0x20181B4
+        NA: 0x2018118
+        JP: 0x2018170
+      description: No params.
+    - name: FadeOutBgm2
+      address:
+        EU: 0x20181F4
+        NA: 0x2018158
+        JP: 0x20181B0
+      description: "r0: fade-out frames"
+    - name: ChangeBgm2Volume
+      address:
+        EU: 0x2018230
+        NA: 0x2018194
+        JP: 0x20181EC
+      description: |-
+        r0: fade frames
+        r1: volume
+    - name: GetRequestedMeId
+      address:
+        EU: 0x201827C
+        NA: 0x20181E0
+        JP: 0x2018238
+      description: "returns: requested musical sound effect ID"
     - name: PlayMeById
       address:
         EU: 0x20182A8
@@ -4591,6 +4967,24 @@ arm9:
         Checks for DEBUG_FLAG_BGM_OFF. The volume is set to either 0 or 255 depending on the flag before calling SendAudioCommand.
         
         r0: ME ID
+    - name: StopMeCommand
+      address:
+        EU: 0x2018314
+        NA: 0x2018278
+        JP: 0x20182D0
+      description: No params.
+    - name: IsSeActiveVeneer
+      address:
+        EU: 0x2018348
+        NA: 0x20182AC
+        JP: 0x2018304
+      description: |-
+        Likely a linker-generated veneer for IsSeActive.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        r0: Sound effect ID
+        returns: True if the sound effect is active.
     - name: PlaySeByIdVolume
       address:
         EU: 0x2018354
@@ -4603,6 +4997,123 @@ arm9:
         
         r0: Sound effect ID
         r1: Volume (0-255)
+    - name: PlaySeByIdFullSpec
+      address:
+        EU: 0x20183B8
+        NA: 0x201831C
+        JP: 0x2018374
+      description: |-
+        r0: sound effect ID
+        r1: fade frames
+        r2: volume
+        r3: pan
+    - name: ChangeSeVolume
+      address:
+        EU: 0x201843C
+        NA: 0x20183A0
+        JP: 0x20183F8
+      description: |-
+        r0: sound effect ID
+        r1: fade frames
+        r2: volume
+    - name: ChangeSePan
+      address:
+        EU: 0x2018480
+        NA: 0x20183E4
+        JP: 0x201843C
+      description: |-
+        r0: sound effect ID
+        r1: fade frames
+        r2: pan
+    - name: StopSeCommand
+      address:
+        EU: 0x20184C4
+        NA: 0x2018428
+        JP: 0x2018480
+      description: "r0: sound effect ID"
+    - name: FadeOutSe
+      address:
+        EU: 0x20184FC
+        NA: 0x2018460
+        JP: 0x20184B8
+      description: |-
+        r0: sound effect ID
+        r1: fade-out frames
+    - name: UnloadDynamicSeVeneer
+      address:
+        EU: 0x2018538
+        NA: 0x201849C
+        JP: 0x20184F4
+      description: |-
+        Likely a linker-generated veneer for UnloadDynamicSe.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: ShutdownSoundDriverVeneer
+      address:
+        EU: 0x2018544
+        NA: 0x20184A8
+        JP: 0x2018500
+      description: |-
+        Likely a linker-generated veneer for ShutdownSoundDriver.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: SuspendSoundDriverVeneer
+      address:
+        EU: 0x2018550
+        NA: 0x20184B4
+        JP: 0x201850C
+      description: |-
+        Likely a linker-generated veneer for SuspendSoundDriver.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: ResumeSoundDriverVeneer
+      address:
+        EU: 0x201855C
+        NA: 0x20184C0
+        JP: 0x2018518
+      description: |-
+        Likely a linker-generated veneer for ResumeSoundDriver.
+        
+        See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
+        
+        No params.
+    - name: InitAudioSystem
+      address:
+        EU: 0x2018568
+        NA: 0x20184CC
+        JP: 0x2018524
+      description: No params.
+    - name: AudioPlaybackMonitorLoop
+      address:
+        EU: 0x201869C
+        NA: 0x2018600
+        JP: 0x2018658
+      description: No params.
+    - name: AudioCommandDispatcherLoop
+      address:
+        EU: 0x20186C8
+        NA: 0x201862C
+        JP: 0x2018684
+      description: |-
+        First stage of audio command processing, pairs with AudioCommandWorkerLoop.
+        Receives commmands from AUDIO_COMMAND_DISPATCHER_QUEUE and either executes them immediately or forwards them to AUDIO_COMMAND_WORKER_QUEUE.
+    - name: AudioCommandWorkerLoop
+      address:
+        EU: 0x20188A0
+        NA: 0x2018804
+        JP: 0x201885C
+      description: No params.
+    - name: AllocAudioCommandBlocking
+      address:
+        EU: 0x2018B14
+        NA: 0x2018A78
+        JP: 0x2018AD0
     - name: SendAudioCommand2
       address:
         EU: 0x2018B80
@@ -4612,6 +5123,12 @@ arm9:
         Very similar to SendAudioCommand. Contains an additional function call.
         
         r0: Command to send
+    - name: WaitAndLockAudioCommandMutex
+      address:
+        EU: 0x2018BEC
+        NA: 0x2018B50
+        JP: 0x2018BA8
+      description: No params.
     - name: AllocAudioCommand
       address:
         EU: 0x2018C08
@@ -4637,6 +5154,12 @@ arm9:
         This function calls a stubbed-out one with the string "audio command list"
         
         r0: Command to send
+    - name: UnlockAudioCommandMutexAndSignal
+      address:
+        EU: 0x2018CA8
+        NA: 0x2018C0C
+        JP: 0x2018C64
+      description: No params.
     - name: InitSoundSystem
       address:
         EU: 0x2018CC4
@@ -4668,6 +5191,12 @@ arm9:
         Uncertain. More like bgm1&2 end
         
         Note: unverified, ported from Irdkwia's notes
+    - name: UnloadDynamicSe
+      address:
+        EU: 0x2019108
+        NA: 0x201906C
+        JP: 0x20190C4
+      description: No params.
     - name: SoundDriverReset
       address:
         EU: 0x2019164
@@ -4677,23 +5206,90 @@ arm9:
         Uncertain.
         
         Note: unverified, ported from Irdkwia's notes
+    - name: ShutdownSoundDriver
+      address:
+        EU: 0x20192FC
+        NA: 0x2019260
+        JP: 0x20192B8
+      description: No params.
+    - name: SuspendSoundDriver
+      address:
+        EU: 0x2019338
+        NA: 0x201929C
+        JP: 0x20192F4
+      description: No params.
+    - name: ResumeSoundDriver
+      address:
+        EU: 0x201936C
+        NA: 0x20192D0
+        JP: 0x2019328
+      description: No params.
+    - name: GetAudioMemArena
+      address:
+        EU: 0x20193A0
+        NA: 0x2019304
+        JP: 0x201935C
+      description: "Returns: mem_arena pointer"
+    - name: LoadAudioFile
+      address:
+        EU: 0x20193B0
+        NA: 0x2019314
+        JP: 0x201936C
+      description: |-
+        Ordinary allocation of an audio file. Uses flag 0x2 for allocation.
+        
+        r0: [output] iovec
+        r1: filename
+        return: bytes read
     - name: LoadDseFile
+      aliases:
+        - LoadAudioFileAsObject
       address:
         EU: 0x2019428
         NA: 0x201938C
         JP: 0x20193E4
       description: |-
-        Note: unverified, ported from Irdkwia's notes
+        Note: Object allocation of an audio file. Uses flag 0x302 for allocation
         
         r0: [output] iovec
         r1: filename
         return: bytes read
+    - name: UnloadBgmResources
+      address:
+        EU: 0x20194A4
+        NA: 0x2019408
+        JP: 0x2019460
+      description: No params.
+    - name: UnloadBgm2Resources
+      address:
+        EU: 0x2019524
+        NA: 0x2019488
+        JP: 0x20194E0
+      description: No params.
+    - name: UnloadMeResources
+      address:
+        EU: 0x20195A4
+        NA: 0x2019508
+        JP: 0x2019560
+      description: No params.
     - name: PlaySeLoad
       address:
         EU: 0x2019610
         NA: 0x2019574
         JP: 0x20195CC
       description: "Note: unverified, ported from Irdkwia's notes"
+    - name: UnloadDynamicSeBanks
+      address:
+        EU: 0x201982C
+        NA: 0x2019790
+        JP: 0x20197E8
+      description: No params.
+    - name: GetBgmId
+      address:
+        EU: 0x20198C0
+        NA: 0x2019824
+        JP: 0x201987C
+      description: "r0: background music ID"
     - name: IsSongOver
       address:
         EU: 0x20198EC
@@ -4721,6 +5317,21 @@ arm9:
         NA: 0x2019C50
         JP: 0x2019CA8
       description: "Note: unverified, ported from Irdkwia's notes"
+    - name: PollBgmSignal
+      address:
+        EU: 0x2019DA0
+        NA: 0x2019D04
+        JP: 0x2019D5C
+      description: |-
+        Consumes one pending BGM signal and returns true. Also returns true if BGM is inactive; otherwise returns false.
+        
+        returns: true if there is a pending BGM signal or BGM is inactive, false otherwise.
+    - name: GetCurrentBgm2Id
+      address:
+        EU: 0x2019DF4
+        NA: 0x2019D58
+        JP: 0x2019DB0
+      description: "returns: current background music 2 ID"
     - name: PlayBgm2
       address:
         EU: 0x2019E20
@@ -4739,6 +5350,12 @@ arm9:
         NA: 0x201A0E8
         JP: 0x201A140
       description: "Note: unverified, ported from Irdkwia's notes"
+    - name: GetCurrentMeId
+      address:
+        EU: 0x201A238
+        NA: 0x201A19C
+        JP: 0x201A1F4
+      description: "returns: current musical sound effect ID"
     - name: PlayME
       address:
         EU: 0x201A264
@@ -4754,6 +5371,14 @@ arm9:
         Note: unverified, ported from Irdkwia's notes
         
         r0: fade_out
+    - name: IsSeActive
+      address:
+        EU: 0x201A51C
+        NA: 0x201A480
+        JP: 0x201A4D8
+      description: |-
+        r0: Sound effect ID
+        returns: True if the sound effect is active.
     - name: PlaySe
       address:
         EU: 0x201A598
@@ -4784,6 +5409,20 @@ arm9:
         NA: 0x201A9E4
         JP: 0x201AA3C
       description: "Note: unverified, ported from Irdkwia's notes"
+    - name: IsNonDynamicSeCategory
+      address:
+        EU: 0x201AB3C
+        NA: 0x201AAA0
+        JP: 0x201AAF8
+      description: |-
+        r0: sound effect ID
+        returns: True if the sound effect ID is a non-dynamic sound effect category
+    - name: BgmSignalCallback
+      address:
+        EU: 0x201AB58
+        NA: 0x201AABC
+        JP: 0x201AB14
+      description: "returns: int"
     - name: FillCopyToFlatVramCommand
       address:
         EU: 0x201AB74
@@ -14369,6 +15008,119 @@ arm9:
         Null-terminated list of all the punch moves, as 2-byte move IDs.
         
         type: struct move_id_16[16]
+    - name: UI_SOUND_IDS
+      address:
+        EU: 0x2099598
+        NA: 0x209915C
+        JP: 0x209944C
+      length:
+        EU: 0x10
+        NA: 0x10
+        JP: 0x10
+      description: |-
+        Table of 8 sound effect IDs for UI sounds.
+        
+        type: uint16_t[16]
+    - name: SYSTEM_SE_BANK_PATH
+      address:
+        EU: 0x20997D8
+        NA: 0x209939C
+        JP: 0x209968C
+      length:
+        EU: 0x18
+        NA: 0x18
+        JP: 0x18
+      description: SOUND/SYSTEM/se_sys.swd
+    - name: SYSTEM_SE_FILE_PATH
+      address:
+        EU: 0x209980C
+        NA: 0x20993D0
+        JP: 0x20996C0
+      length:
+        EU: 0x18
+        NA: 0x18
+        JP: 0x18
+      description: SOUND/SYSTEM/se_sys.sed
+    - name: MOTION_SE_BANK_PATH
+      address:
+        EU: 0x2099840
+        NA: 0x2099404
+        JP: 0x20996F4
+      length:
+        EU: 0x18
+        NA: 0x18
+        JP: 0x18
+      description: SOUND/SE/motion.swd
+    - name: MOTION_SE_FILE_PATH
+      address:
+        EU: 0x2099870
+        NA: 0x2099434
+        JP: 0x2099724
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+      description: SOUND/SE/motion.sed
+    - name: DYNAMIC_SE_PATH_FORMAT
+      address:
+        EU: 0x20998EC
+        NA: 0x20994B0
+        JP: 0x20997A0
+      length:
+        EU: 0x10
+        NA: 0x10
+        JP: 0x10
+      description: SOUND/SE/%s.sed
+    - name: DYNAMIC_SE_BANK_PATH_FORMAT
+      address:
+        EU: 0x2099950
+        NA: 0x2099514
+        JP: 0x2099804
+      length:
+        EU: 0x13
+        NA: 0x13
+        JP: 0x13
+      description: SOUND/SWD/%03d.swd
+    - name: BGM_SEQUENCE_PATH_FORMAT
+      address:
+        EU: 0x2099990
+        NA: 0x2099554
+        JP: 0x2099844
+      length:
+        EU: 0x16
+        NA: 0x16
+        JP: 0x16
+      description: SOUND/BGM/bgm%04d.smd
+    - name: BGM_BANK_PATH_FORMAT
+      address:
+        EU: 0x20999A8
+        NA: 0x209956C
+        JP: 0x209985C
+      length:
+        EU: 0x16
+        NA: 0x16
+        JP: 0x16
+      description: SOUND/BGM/bgm%04d.swd
+    - name: ME_SEQUENCE_PATH_FORMAT
+      address:
+        EU: 0x2099A5C
+        NA: 0x2099620
+        JP: 0x2099910
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+      description: SOUND/ME/me%04d.smd
+    - name: ME_BANK_PATH
+      address:
+        EU: 0x2099A70
+        NA: 0x2099634
+        JP: 0x2099924
+      length:
+        EU: 0x10
+        NA: 0x10
+        JP: 0x10
+      description: SOUND/ME/me.swd
     - name: MOVE_POWER_STARS_TABLE
       address:
         EU: 0x209A150
@@ -16612,6 +17364,134 @@ arm9:
         [Runtime] Points to the contents of the move data table loaded from waza_p.bin
         
         type: struct move_data_table*
+    - name: MUSIC_COMMAND_STATE_INITIALIZED
+      address:
+        EU: 0x20B0038
+        NA: 0x20AF77C
+        JP: 0x20B0BBC
+      length:
+        EU: 0x1
+        NA: 0x1
+        JP: 0x1
+    - name: AUDIO_THREAD_CONFIG
+      address:
+        EU: 0x20B003C
+        NA: 0x20AF780
+        JP: 0x20B0BC0
+      length:
+        EU: 0x40
+        NA: 0x40
+        JP: 0x40
+    - name: AUDIO_COMMAND_DISPATCHER_THREAD_DESCRIPTOR
+      address:
+        EU: 0x20B0040
+        NA: 0x20AF784
+        JP: 0x20B0BC4
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+    - name: AUDIO_COMMAND_WORKER_THREAD_DESCRIPTOR
+      address:
+        EU: 0x20B0054
+        NA: 0x20AF798
+        JP: 0x20B0BD8
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+    - name: AUDIO_PLAYBACK_MONITOR_THREAD_DESCRIPTOR
+      address:
+        EU: 0x20B0068
+        NA: 0x20AF7AC
+        JP: 0x20B0BEC
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+    - name: AUDIO_COMMAND_MUTEX
+      address:
+        EU: 0x20B007C
+        NA: 0x20AF7C0
+        JP: 0x20B0C00
+      length:
+        EU: 0x24
+        NA: 0x24
+        JP: 0x24
+    - name: AUDIO_COMMAND_SEMAPHORE
+      address:
+        EU: 0x20B00A0
+        NA: 0x20AF7E4
+        JP: 0x20B0C24
+      length:
+        EU: 0xAC
+        NA: 0xAC
+        JP: 0xAC
+    - name: AUDIO_COMMAND_WORKER_THREAD
+      address:
+        EU: 0x20B014C
+        NA: 0x20AF890
+        JP: 0x20B0CD0
+      length:
+        EU: 0xDC
+        NA: 0xDC
+        JP: 0xDC
+    - name: AUDIO_PLAYBACK_MONITOR_THREAD
+      address:
+        EU: 0x20B0228
+        NA: 0x20AF96C
+        JP: 0x20B0DAC
+      length:
+        EU: 0xDC
+        NA: 0xDC
+        JP: 0xDC
+    - name: AUDIO_COMMAND_DISPATCHER_THREAD
+      address:
+        EU: 0x20B0304
+        NA: 0x20AFA48
+        JP: 0x20B0E88
+      length:
+        EU: 0xDC
+        NA: 0xDC
+        JP: 0xDC
+    - name: SOUND_DRIVER_SHUTDOWN
+      address:
+        EU: 0x20B03E0
+        NA: 0x20AFB24
+        JP: 0x20B0F64
+      length:
+        EU: 0x1
+        NA: 0x1
+        JP: 0x1
+    - name: AUDIO_MUTEX
+      address:
+        EU: 0x20B03E4
+        NA: 0x20AFB28
+        JP: 0x20B0F68
+      length:
+        EU: 0x24
+        NA: 0x24
+        JP: 0x24
+    - name: BGM_MAIN_BANK_PATH
+      address:
+        EU: 0x20B0408
+        NA: 0x20AFB4C
+        JP: 0x20B0F8C
+      length:
+        EU: 0x12
+        NA: 0x12
+        JP: 0x12
+      description: SOUND/BGM/bgm.swd
+    - name: SE_CATEGORY_FILE_STEMS
+      address:
+        EU: 0x20B0428
+        NA: 0x20AFB6C
+        JP: 0x20B0FAC
+      length:
+        EU: 0xB8
+        NA: 0xB8
+        JP: 0xB8
+      description: Table of sound effect filename strings inserted into SOUND/SE/%s.sed
     - name: OBJ_GRAPHICS_CONTROLS_PTR
       address:
         EU: 0x20B0508

@@ -276,6 +276,42 @@ ram:
         NA: 0x4
         JP: 0x4
       description: The amount of money the player currently has stored in the Duskull Bank.
+    - name: AUDIO_COOLDOWNS
+      address:
+        EU: 0x22A5528
+        NA: 0x22A4BE8
+        JP: 0x22A6448
+      length:
+        EU: 0x4
+        NA: 0x4
+        JP: 0x4
+    - name: MUSIC_COMMAND_STATE
+      address:
+        EU: 0x22A552C
+        NA: 0x22A4BEC
+        JP: 0x22A644C
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+    - name: AUDIO_COMMAND_DISPATCHER_QUEUE
+      address:
+        EU: 0x22A5540
+        NA: 0x22A4C00
+        JP: 0x22A6460
+      length:
+        EU: 0x28
+        NA: 0x28
+        JP: 0x28
+    - name: AUDIO_COMMAND_WORKER_QUEUE
+      address:
+        EU: 0x22A5568
+        NA: 0x22A4C28
+        JP: 0x22A6488
+      length:
+        EU: 0x28
+        NA: 0x28
+        JP: 0x28
     - name: AUDIO_COMMANDS_BUFFER
       address:
         EU: 0x22A5590
@@ -286,12 +322,120 @@ ram:
         NA: 0x200
         JP: 0x200
       description: Buffer used to store audio commands. 16 entries in total. Seems like entries are removed at some point (maybe after the commands are read or after they finish executing).
+    - name: AUDIO_MEMORY
+      address:
+        EU: 0x22A5790
+        NA: 0x22A4E50
+        JP: 0x22A66B0
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
     - name: SOUND_MEMORY_ARENA_PTR
       address:
         NA: 0x22A4E54
       length:
         NA: 0x4
       description: Pointer to SOUND_MEMORY_ARENA.
+    - name: AUDIO_STATE
+      address:
+        EU: 0x22A5798
+        NA: 0x22A4E58
+        JP: 0x22A66B8
+      length:
+        EU: 0xE0
+        NA: 0xE0
+        JP: 0xE0
+    - name: BGM_BANK_FILE
+      address:
+        EU: 0x22A57BC
+        NA: 0x22A4E7C
+        JP: 0x22A66DC
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: BGM_WAVE_BUFFER
+      address:
+        EU: 0x22A57C4
+        NA: 0x22A4E84
+        JP: 0x22A66E4
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: BGM_SEQUENCE_FILE
+      address:
+        EU: 0x22A57CC
+        NA: 0x22A4E8C
+        JP: 0x22A66EC
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: BGM2_BANK_FILE
+      address:
+        EU: 0x22A57E4
+        NA: 0x22A4EA4
+        JP: 0x22A6704
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: BGM2_WAVE_BUFFER
+      address:
+        EU: 0x22A57EC
+        NA: 0x22A4EAC
+        JP: 0x22A670C
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: BGM2_SEQUENCE_FILE
+      address:
+        EU: 0x22A57F4
+        NA: 0x22A4EB4
+        JP: 0x22A6714
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: ME_BANK_FILE
+      address:
+        EU: 0x22A5804
+        NA: 0x22A4EC4
+        JP: 0x22A6724
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: ME_SEQUENCE_FILE
+      address:
+        EU: 0x22A580C
+        NA: 0x22A4ECC
+        JP: 0x22A672C
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: DYNAMIC_SE_FILE
+      address:
+        EU: 0x22A5834
+        NA: 0x22A4EF4
+        JP: 0x22A6754
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: DYNAMIC_SE_BANK_FILES
+      address:
+        EU: 0x22A583C
+        NA: 0x22A4EFC
+        JP: 0x22A675C
+      length:
+        EU: 0x20
+        NA: 0x20
+        JP: 0x20
     - name: TEMP_ALLOCATED_BUFFER_CONTROLLER
       address:
         EU: 0x22A62F8

@@ -1001,6 +1001,15 @@ overlay29:
         Plays the exclamation point effect (id = 0x143) on an entity.
         
         r0: entity pointer
+    - name: PlaySleepEffect
+      address:
+        EU: 0x22E4824
+        NA: 0x22E3E74
+        JP: 0x22E54E4
+      description: |-
+        Displays the graphical effect on a monster that just became asleep.
+        
+        r0: entity pointer
     - name: PlayEffectAnimation0x171Full
       address:
         EU: 0x22E49C8
@@ -1017,6 +1026,32 @@ overlay29:
         JP: 0x22E56DC
       description: |-
         Just a guess. Calls PlayEffectAnimation with data from animation ID 0x171.
+        
+        r0: entity pointer
+    - name: PlayJumpSeIfEnabled
+      address:
+        EU: 0x22E4B60
+        NA: 0x22E41B0
+        JP: 0x22E5820
+      description: |-
+        r0: entity pointer
+        r1: int
+    - name: PlayConfusionSe
+      address:
+        EU: 0x22E4B7C
+        NA: 0x22E41CC
+        JP: 0x22E583C
+      description: |-
+        Plays a sound effect on a monster that just became confused.
+        
+        r0: entity pointer
+    - name: PlayPetrifiedEffect
+      address:
+        EU: 0x22E4BA0
+        NA: 0x22E41F0
+        JP: 0x22E5860
+      description: |-
+        Displays the graphical effect on a monster that just became petrified.
         
         r0: entity pointer
     - name: PlayParalysisEffect
@@ -1056,6 +1091,24 @@ overlay29:
         Displays the graphical effect on a monster that just lowered movement speed.
         
         r0: entity pointer
+    - name: PlayWhifferSe
+      address:
+        EU: 0x22E4F68
+        NA: 0x22E45B8
+        JP: 0x22E5C28
+      description: |-
+        Plays a sound effect on a monster that just got afflicted with whiffer.
+        
+        r0: entity pointer
+    - name: PlayCurseSe
+      address:
+        EU: 0x22E5070
+        NA: 0x22E46C0
+        JP: 0x22E5D30
+      description: |-
+        Plays a sound effect on a monster that just became cursed.
+        
+        r0: entity pointer
     - name: DisplayStockpileNumbers
       address:
         EU: 0x22E5084
@@ -1066,12 +1119,23 @@ overlay29:
         
         r0: entity pointer
     - name: PlayInvisifySeIfShouldDisplayEntity
+      aliases:
+        - PlayInvisifySe
       address:
         EU: 0x22E50B4
         NA: 0x22E4704
         JP: 0x22E5D74
       description: |-
         Calls PlaySeByIdIfShouldDisplayEntity with the sound effect for turning a monster invisible.
+        
+        r0: entity pointer
+    - name: PlayCrossEyedEffect
+      address:
+        EU: 0x22E5268
+        NA: 0x22E48B8
+        JP: 0x22E5F28
+      description: |-
+        Displays the graphical effect on a monster that just became cross-eyed.
         
         r0: entity pointer
     - name: ShowPpRestoreEffect
@@ -1081,6 +1145,24 @@ overlay29:
         JP: 0x22E5FD4
       description: |-
         Displays the graphical effect on a monster that just recovered PP.
+        
+        r0: entity pointer
+    - name: PlayNightmareSe
+      address:
+        EU: 0x22E553C
+        NA: 0x22E4B8C
+        JP: 0x22E61FC
+      description: |-
+        Plays a sound effect on a monster that just started having a nightmare.
+        
+        r0: entity pointer
+    - name: PlayNappingSe
+      address:
+        EU: 0x22E5550
+        NA: 0x22E4BA0
+        JP: 0x22E6210
+      description: |-
+        Plays a sound effect on a monster that just started napping.
         
         r0: entity pointer
     - name: PlayAttractHitEffect
@@ -1202,6 +1284,22 @@ overlay29:
         
         r0: entity pointer
         r1: Sound effect ID
+    - name: PlayPositionSe
+      address:
+        EU: 0x22E6084
+        NA: 0x22E56D4
+        JP: 0x22E6D44
+      description: |-
+        r0: position
+        r1: sound effect ID
+    - name: PlayMeOrEntitySe
+      address:
+        EU: 0x22E60A4
+        NA: 0x22E56F4
+        JP: 0x22E6D64
+      description: |-
+        r0: entity pointer
+        r1: ID
     - name: PlayItemThrowSfx
       address:
         EU: 0x22E60D8
@@ -1228,6 +1326,15 @@ overlay29:
         
         r0: attacker entity pointer (unused)
         r1: defender entity pointer
+    - name: PlayTrapActivationEffect
+      address:
+        EU: 0x22E6260
+        NA: 0x22E58B0
+        JP: 0x22E6F20
+      description: |-
+        r0: entity pointer
+        r1: position
+        r2: trap ID
     - name: PlayStairsSfx
       address:
         EU: 0x22E6718
@@ -1237,6 +1344,14 @@ overlay29:
         Plays the appropriate sound effect for climbing/descending the stairs, or nothing if the stairs are replaced by a warp zone or rescue point.
         
         No params.
+    - name: PlayFloorTimeoutEffects
+      address:
+        EU: 0x22E676C
+        NA: 0x22E5DBC
+        JP: 0x22E742C
+      description: |-
+        r0: int
+        r1: int
     - name: ShouldDisplayEntityAdvanced
       address:
         EU: 0x22E6880
@@ -1248,8 +1363,12 @@ overlay29:
         r0: entity pointer
         return: bool
     - name: PlayWeatherEffectAnimation
+      aliases:
+        - PlayWeatherEffects
       address:
         EU: 0x22E6998
+        NA: 0x22E5FE8
+        JP: 0x22E7658
       description: |-
         Plays the screen effect for a new weather activating on the floor.
         
@@ -2076,6 +2195,18 @@ overlay29:
         Plays the sound effect for displaying a dungeon tip.
         
         No params.
+    - name: PlayDungeonOpenSound
+      address:
+        EU: 0x22EB64C
+        NA: 0x22EAC9C
+        JP: 0x22EC304
+      description: No params.
+    - name: PlayPartySound
+      address:
+        EU: 0x22EB65C
+        NA: 0x22EACAC
+        JP: 0x22EC314
+      description: No params.
     - name: PlaySeByIdIfNotSilence
       address:
         EU: 0x22EB67C
@@ -2086,6 +2217,8 @@ overlay29:
         
         r0: Sound effect ID
     - name: PlayMeByIdIfNot998
+      aliases:
+        - PlayMeByIdIfNotNone
       address:
         EU: 0x22EB694
         NA: 0x22EACE4
@@ -2105,6 +2238,12 @@ overlay29:
         
         r0: Music table index
         return: Music ID
+    - name: InitFloorMusic
+      address:
+        EU: 0x22EB718
+        NA: 0x22EAD68
+        JP: 0x22EC3D0
+      description: No params.
     - name: ChangeDungeonMusic
       address:
         EU: 0x22EB7C4
@@ -2114,16 +2253,60 @@ overlay29:
         Replace the currently playing music with the provided music
         
         r0: music ID
-    - name: SetUnkMusicFlag
+    - name: SetDungeonMusicAlreadyPlaying
+      address:
+        EU: 0x22EB7F0
+        NA: 0x22EAE40
+        JP: 0x22EC4A8
+      description: "r0: music ID"
+    - name: FadeOutDungeonAudio
+      address:
+        EU: 0x22EB85C
+        NA: 0x22EAEAC
+        JP: 0x22EC514
+      description: "r0: fade-out frames"
+    - name: GetMusicPlaying
+      address:
+        EU: 0x22EB8A0
+        NA: 0x22EAEF0
+        JP: 0x22EC558
+      description: "returns: music ID currently playing"
+    - name: IsDungeonMusicOverrideEventInactive
+      address:
+        EU: 0x22EB8AC
+        NA: 0x22EAEFC
+        JP: 0x22EC564
+      description: "returns: bool for whether the dungeon music override event is inactive"
+    - name: GetDungeonMusicOverrideEvent
+      address:
+        EU: 0x22EB8D0
+        NA: 0x22EAF20
+        JP: 0x22EC588
+      description: "returns: dungeon music override event"
+    - name: SetDungeonMusicOverrideEvent
       address:
         EU: 0x22EB8E4
         NA: 0x22EAF34
         JP: 0x22EC59C
       description: |-
-        Seems to set some kind of flag in the dungeon struct that affects bgm in some way.
+        Sets the dungeon music override event.
         Called in ApplyDamage immediately before and after reviving a pokemon, as well as other places.
         
         r0: uint8_t
+    - name: InitDungeonMusicState
+      address:
+        EU: 0x22EB8F8
+        NA: 0x22EAF48
+        JP: 0x22EC5B0
+      description: |-
+        r0: music ID
+        r1: bool
+    - name: UpdateDungeonMusic
+      address:
+        EU: 0x22EB960
+        NA: 0x22EAFB0
+        JP: 0x22EC618
+      description: No params
     - name: TrySwitchPlace
       address:
         EU: 0x22EBB28
@@ -12350,10 +12533,16 @@ overlay29:
         NA: 0x10
       description: "Array of bit masks used to set monster::status_icon. Indexed by monster::statuses::magnet_rise * 8. See UpdateStatusIconFlags for details."
     - name: WEATHER_SFX_TABLE
+      aliases:
+        - WEATHER_SOUND_EFFECT_IDS
       address:
         EU: 0x2351DE8
+        NA: 0x23511DC
+        JP: 0x235245C
       length:
         EU: 0x10
+        NA: 0x10
+        JP: 0x10
       description: Table indexed by weather id for the sound effects to play upon a weather change.
     - name: STATUS_ICON_ARRAY_MIRACLE_EYE
       address:
@@ -12506,6 +12695,18 @@ overlay29:
         Given two positions, displacements are either 0, 1, or 2 depending on whether the second position's x/y coordinate is less than, equal, or greater
         than the first position's corresponding coordinates. For example, POSITION_DISPLACEMENT_TO_DIRECTION[0][2] (DIR_UP_RIGHT)
         indicates that the second y coordinate is less than the first, and the second x coordinate is greater than the first.
+    - name: DUNGEON_MUSIC_OVERRIDE_TABLE_INDICES
+      address:
+        EU: 0x23522F4
+        NA: 0x23516E8
+        JP: 0x2352968
+      length:
+        EU: 0x14
+        NA: 0x14
+        JP: 0x14
+      description: |-
+        Must be an array of music table indices with values 0, 124, 125, 168, 169 -> some music overrides for special music events.
+        The corresponding music ids are 999, 13, 11, 70, 19 which are MUSIC_NONE_0x3E7, MUSIC_OUTLAW, MUSIC_MONSTER_HOUSE, MUSIC_GOODNIGHT, MUSIC_MISSION_FAILURE
     - name: DIRECTIONS_XY
       address:
         EU: 0x2352328
