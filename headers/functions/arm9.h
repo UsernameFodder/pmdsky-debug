@@ -524,6 +524,7 @@ void InitAudioSystem(void);
 void AudioPlaybackMonitorLoop(void);
 void AudioCommandDispatcherLoop(void);
 void AudioCommandWorkerLoop(void);
+struct audio_command* AllocAudioCommandBlocking(uint32_t type);
 void SendAudioCommand2(struct audio_command command);
 void WaitAndLockAudioCommandMutex(void);
 struct audio_command* AllocAudioCommand(int status);

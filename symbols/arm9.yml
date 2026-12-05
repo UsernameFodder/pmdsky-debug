@@ -5114,6 +5114,9 @@ arm9:
         EU: 0x2018B14
         NA: 0x2018A78
         JP: 0x2018AD0
+      description: |-
+        r0: type
+        returns: audio_command pointer
     - name: SendAudioCommand2
       address:
         EU: 0x2018B80
