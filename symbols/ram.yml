@@ -617,8 +617,12 @@ ram:
     - name: DUNGEON_INIT_MAIN
       address:
         EU: 0x22ABE3C
+        NA: 0x22AB4FC
+        JP: 0x22ACCB8
       length:
         EU: 0xB0
+        NA: 0xB0
+        JP: 0xB0
       description: "A struct containing the major info for loading a dungeon, which is copied into the dungeon_init struct in LoadDungeonInitMain."
     - name: PENDING_DUNGEON_ID
       address:
@@ -944,12 +948,6 @@ ram:
         Including the allocator metadata, this arena occupies 0x64000 bytes of space.
         
         type: struct mem_arena
-    - name: STATUS_ICON_CONTROL
-      address:
-        EU: 0x236DAF0
-      length:
-        EU: 0x6FC
-      description: The master struct controlling the display of status icons.
     - name: GROUND_MEMORY_ARENA_1_BLOCKS
       address:
         NA: 0x2324FDC
@@ -965,6 +963,16 @@ ram:
       length:
         NA: 0x63B04
       description: The memory region for GROUND_MEMORY_ARENA_1.
+    - name: STATUS_ICON_CONTROL
+      address:
+        EU: 0x236DAF0
+        NA: 0x236CEF0
+        JP: 0x236E170
+      length:
+        EU: 0x6FC
+        NA: 0x6FC
+        JP: 0x6FC
+      description: The master struct controlling the display of status icons.
     - name: SENTRY_DUTY_STRUCT
       address:
         NA: 0x237A5D0

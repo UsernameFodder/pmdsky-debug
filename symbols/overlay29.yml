@@ -21,6 +21,8 @@ overlay29:
     - name: GetMonsterStatusIconInfo
       address:
         EU: 0x22DD0CC
+        NA: 0x22DC78C
+        JP: 0x22DDE2C
       description: |-
         Returns a pointer to the monster_status_icon_info struct corresponding to the given unique id, or null if none was found.
         
@@ -29,6 +31,8 @@ overlay29:
     - name: GetStatusIcon
       address:
         EU: 0x22DD124
+        NA: 0x22DC7E4
+        JP: 0x22DDE84
       description: |-
         Gets the status icon corresponding to the lone bit set across both current_status_icon parameters.
         
@@ -38,6 +42,8 @@ overlay29:
     - name: DisplayStatusIcon
       address:
         EU: 0x22DD160
+        NA: 0x22DC820
+        JP: 0x22DDEC0
       description: |-
         Displays a status icon from the given monster_status_icon_info struct on both the bottom and top screen (if applicable).
         
@@ -47,6 +53,8 @@ overlay29:
     - name: DisplayBottomScreenStatusIcon
       address:
         EU: 0x22DD9E4
+        NA: 0x22DD0A4
+        JP: 0x22DE744
       description: |-
         Displays a status icon on the bottom screen.
         
@@ -59,6 +67,8 @@ overlay29:
     - name: AnimateStatusIconType
       address:
         EU: 0x22DDE58
+        NA: 0x22DD518
+        JP: 0x22DEBB8
       description: |-
         Animates all status icons of the given type on the bottom screen.
         
@@ -69,6 +79,8 @@ overlay29:
     - name: LoadStatusIcons
       address:
         EU: 0x22DDEF4
+        NA: 0x22DD5B4
+        JP: 0x22DEC54
       description: |-
         Loads SYSTEM/manpu_su.sma (which contains data for how status icons should be displayed) into memory, and loads its palettes into VRAM.
         
@@ -78,6 +90,8 @@ overlay29:
     - name: FillMonsterStatusIconInfo
       address:
         EU: 0x22DE118
+        NA: 0x22DD7D8
+        JP: 0x22DEE78
       description: |-
         Fills the apparent_id, status_icon_flags and can_display_on_mon fields in the monster_status_icon_info struct corresponding to the given unique id.
         
@@ -89,6 +103,8 @@ overlay29:
     - name: AnimateAndDisplayStatusIcons
       address:
         EU: 0x22DE1F4
+        NA: 0x22DD8B4
+        JP: 0x22DEF54
       description: |-
         Animates all status icons and displays them.
         
@@ -96,6 +112,8 @@ overlay29:
     - name: ClearMonsterStatusIconInfo
       address:
         EU: 0x22DE4A8
+        NA: 0x22DDB68
+        JP: 0x22DF208
       description: |-
         Zeroes the monster_status_icon_info struct corresponding to the given unique id.
         
@@ -103,6 +121,8 @@ overlay29:
     - name: FillMonsterStatusIconInfoPosFields
       address:
         EU: 0x22DE4D8
+        NA: 0x22DDB98
+        JP: 0x22DF238
       description: |-
         Fills the monster_pixel_pos and pixel_offsets in the monster_status_icon_info struct corresponding to the given unique id, as well as field_0x15.
         
@@ -8913,6 +8933,8 @@ overlay29:
     - name: SetNewFloorWeather
       address:
         EU: 0x2335798
+        NA: 0x2334D58
+        JP: 0x2336144
       description: |-
         Sets the weather for a new floor.
         
@@ -8920,6 +8942,8 @@ overlay29:
     - name: InitNaturalWeather
       address:
         EU: 0x23357E8
+        NA: 0x2334DA8
+        JP: 0x2336194
       description: |-
         Resets fields related to the weather in the dungeon struct and sets its weather and natural_weather fields to the given id.
         
@@ -8929,6 +8953,8 @@ overlay29:
     - name: HandleWeatherFormChanges
       address:
         EU: 0x2335A84
+        NA: 0x2335044
+        JP: 0x2336430
       description: |-
         Calls TryWeatherFormChange on all monsters on the floor. Also displays the message for a weather change if applicable.
         
@@ -9241,6 +9267,8 @@ overlay29:
     - name: PrepareAbsoluteMoverSmash
       address:
         EU: 0x233889C
+        NA: 0x2337CCC
+        JP: 0x2339090
       description: |-
         If the tile at the given position is a wall, marks it as about to be smashed by Absolute Mover and updates its walkable neighbors.
         
@@ -9249,6 +9277,8 @@ overlay29:
     - name: AbsoluteMoverSmashWall
       address:
         EU: 0x2338938
+        NA: 0x2337D68
+        JP: 0x233912C
       description: |-
         Checks if the flag set by PrepareAbsoluteMoverSmash is active and if so, smashes the wall.
         
@@ -9296,6 +9326,8 @@ overlay29:
     - name: GetSurroundingEnemies
       address:
         EU: 0x2338CCC
+        NA: 0x23380FC
+        JP: 0x23394C0
       description: |-
         Gets a list of up to 8 hostile entities surrounding the user. Used in-game for Metal Burst.
         
@@ -11206,6 +11238,8 @@ overlay29:
     - name: SetTargetEnemyDefeatedMessage
       address:
         EU: 0x234A288
+        NA: 0x2349688
+        JP: 0x234A9B0
       description: |-
         Sets the dungeon::target_enemy_defeated_message flag to the given value.
         
@@ -11213,6 +11247,8 @@ overlay29:
     - name: SetHiddenOutlawDefeatedMessage
       address:
         EU: 0x234A29C
+        NA: 0x234969C
+        JP: 0x234A9C4
       description: |-
         Sets the dungeon::hidden_outlaw_defeated_message flag to the given value.
         
@@ -11220,6 +11256,8 @@ overlay29:
     - name: GetHiddenOutlawDefeatedMessage
       address:
         EU: 0x234A2B0
+        NA: 0x23496B0
+        JP: 0x234A9D8
       description: |-
         Gets the value of the dungeon::hidden_outlaw_defeated_message flag.
         
@@ -12501,8 +12539,12 @@ overlay29:
     - name: STATUS_ICON_INFO_TABLE
       address:
         EU: 0x2351B98
+        NA: 0x2350F8C
+        JP: 0x235220C
       length:
         EU: 0x110
+        NA: 0x110
+        JP: 0x110
       description: Array mapping status icon enums to structs containing the shape and palette to use for the icon.
     - name: DEOXYS_FORMS
       address:
@@ -12574,14 +12616,22 @@ overlay29:
     - name: WEATHER_VFX_TABLE
       address:
         EU: 0x2351E38
+        NA: 0x235122C
+        JP: 0x23524AC
       length:
         EU: 0x20
+        NA: 0x20
+        JP: 0x20
       description: Table indexed by weather id for the effect animations to play upon a weather change.
     - name: WEATHER_VFX_TABLE_2
       address:
-        EU: 0x2351E38
+        EU: 0x2351E58
+        NA: 0x235124C
+        JP: 0x23524CC
       length:
         EU: 0x20
+        NA: 0x20
+        JP: 0x20
       description: "Copy of WEATHER_VFX_TABLE, with the only difference being that rain uses effect 0x1B8 instead of 0x10 (even though both are entirely the same?)."
     - name: STATUS_ICON_ARRAY_BLINDED
       address:
@@ -13069,20 +13119,32 @@ overlay29:
     - name: STATUS_ICON_CONTROL_PTR
       address:
         EU: 0x2354118
+        NA: 0x2353518
+        JP: 0x2354798
       length:
         EU: 0x4
+        NA: 0x4
+        JP: 0x4
       description: Pointer to the master struct controlling the display of status icons.
     - name: BOTTOM_SCREEN_STATUS_ICON_OAM_OBJ
       address:
         EU: 0x235411C
+        NA: 0x235351C
+        JP: 0x235479C
       length:
         EU: 0x8
+        NA: 0x8
+        JP: 0x8
       description: OAM object for the status icon about to be loaded on the bottom screen.
     - name: TOP_SCREEN_STATUS_ICON_OAM_OBJ
       address:
         EU: 0x2354124
+        NA: 0x2353524
+        JP: 0x23547A4
       length:
         EU: 0x8
+        NA: 0x8
+        JP: 0x8
       description: OAM object for the status icon about to be loaded on the top screen.
     - name: DUNGEON_PTR
       address:
