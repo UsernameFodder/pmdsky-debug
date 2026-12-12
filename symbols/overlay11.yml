@@ -407,6 +407,8 @@ overlay11:
     - name: RenderScreenFadeGroundMode
       address:
         EU: 0x22EB14C
+        NA: 0x22EA80C
+        JP: 0x22EBE40
       description: |-
         Renders the 3D object for a screen fade.
         
@@ -1625,6 +1627,8 @@ overlay11:
     - name: InitBagMenu
       address:
         EU: 0x230547C
+        NA: 0x2304AE0
+        JP: 0x2306144
       description: |-
         Opens the bag menu.
         

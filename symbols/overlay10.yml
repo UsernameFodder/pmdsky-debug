@@ -353,6 +353,8 @@ overlay10:
     - name: GetAttackAnimationId
       address:
         EU: 0x22C037C
+        NA: 0x22BFA3C
+        JP: 0x22C11E0
       description: |-
         Returns the animation id to use for a monster's attack animation.
         

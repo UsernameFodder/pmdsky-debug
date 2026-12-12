@@ -368,4 +368,55 @@ struct ctrdg_lock_by_proc {
 };
 ASSERT_SIZE(struct ctrdg_lock_by_proc, 8);
 
+struct thread_descriptor {
+    void (*entry)(void*); // 0x0
+    void* stack_bottom;   // 0x4
+    uint32_t stack_size;  // 0x8
+    uint32_t priority;    // 0xC
+    int kind;             // 0x10: thread kind, checked by [NA]0x2002878
+};
+ASSERT_SIZE(struct thread_descriptor, 20);
+
+struct game_thread {
+    struct thread* thread;               // 0x0
+    struct thread_descriptor descriptor; // 0x4
+    void* argument;                      // 0x18
+    struct thread thread_storage;        // 0x1C
+};
+ASSERT_SIZE(struct game_thread, 220);
+
+struct priority_mutex {
+    struct os_mutex mutex;          // 0x0
+    struct game_thread* owner_task; // 0x18
+    int saved_priority;             // 0x1C
+    int lock_priority;              // 0x20
+};
+ASSERT_SIZE(struct priority_mutex, 36);
+
+struct os_message_queue {
+    struct os_thread_queue queue_send;
+    struct os_thread_queue queue_receive;
+    void** msg_array;
+    int msg_count;
+    int first_index;
+    int used_count;
+};
+ASSERT_SIZE(struct os_message_queue, 32);
+
+struct counting_semaphore {
+    void* message_buffer;          // 0x0
+    void* messages[32];            // 0x4
+    struct os_message_queue queue; // 0x84
+    int capacity;                  // 0xA4
+    int initial_count;             // 0xA8
+};
+ASSERT_SIZE(struct counting_semaphore, 172);
+
+struct allocated_message_queue {
+    struct os_message_queue queue; // 0x0
+    void** allocated_messages;     // 0x20
+    int allocated_capacity;        // 0x24
+};
+ASSERT_SIZE(struct allocated_message_queue, 40);
+
 #endif
