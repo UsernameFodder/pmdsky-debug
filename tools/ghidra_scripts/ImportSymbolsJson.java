@@ -18,6 +18,9 @@ import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionManager;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.util.exception.DuplicateNameException;
+import ghidra.program.model.symbol.Namespace;
+import ghidra.program.model.symbol.Symbol;
+import ghidra.program.model.symbol.SymbolTable;
 
 public class ImportSymbolsJson extends GhidraScript {
 
@@ -60,16 +63,21 @@ public class ImportSymbolsJson extends GhidraScript {
             return;
         }
 
+        SymbolTable symbolTable = currentProgram.getSymbolTable(); 
+
         if ("function".equals(symbol.type)) {
             handleFunction(address, symbol.name);
         } else {
             println("Created primary label " + symbol.name + " at address " + address);
-            createLabel(address, symbol.name, true);
+            ParsedName parsed = resolveNamespace(symbol.name);
+            Symbol s = symbolTable.createLabel(address, parsed.name, parsed.namespace, SourceType.USER_DEFINED);
+            s.setPrimary();
         }
 
         for (String alias : symbol.getAliases()) {
             println("Created label " + alias + " at address " + address);
-            createLabel(address, alias, false);
+            ParsedName parsed = resolveNamespace(symbol.name);
+            Symbol s = symbolTable.createLabel(address, parsed.name, parsed.namespace, SourceType.USER_DEFINED);
         }
 
         if (symbol.description != null && !symbol.description.isEmpty()) {
@@ -79,14 +87,20 @@ public class ImportSymbolsJson extends GhidraScript {
 
     private void handleFunction(Address address, String name) throws Exception {
         FunctionManager functionManager = currentProgram.getFunctionManager();
+        SymbolTable symbolTable = currentProgram.getSymbolTable();
         Function func = functionManager.getFunctionAt(address);
+        ParsedName parsed = resolveNamespace(fullName);
 
         if (func == null) {
-            createFunction(address, name);
+            func = createFunction(address, name);
+            if (func != null) {
+                func.setParentNamespace(parsed.namespace);
+            }
             println("Created function " + name + " at address " + address);
         } else {
             String oldName = func.getName();
             try {
+                func.setParentNamespace(parsed.namespace);
                 func.setName(name, SourceType.USER_DEFINED);
             } catch (DuplicateNameException e) {
                 // This can happen if name already exists, but is not the
@@ -131,5 +145,40 @@ public class ImportSymbolsJson extends GhidraScript {
             }
         }
         setPlateComment(address, updatedComment);
+    }
+
+
+    private static class ParsedName {
+        final Namespace namespace;
+        final String name;
+
+        ParsedName(Namespace namespace, String name) {
+            this.namespace = namespace;
+            this.name = name;
+        }
+    }
+
+    
+    private ParsedName resolveNamespace(String fullName) throws Exception {
+        SymbolTable symbolTable = currentProgram.getSymbolTable();
+        Namespace currentNs = currentProgram.getGlobalNamespace();
+
+        if (fullName == null || !fullName.contains("::")) {
+            return new ParsedName(currentNs, fullName);
+        }
+
+        String[] parts = fullName.split("::");
+        for (int i = 0; i < parts.length - 1; i++) {
+            String nsPart = parts[i];
+            if (nsPart.isEmpty()) continue;
+
+            Namespace existing = symbolTable.getNamespace(nsPart, currentNs);
+            if (existing != null) {
+                currentNs = existing;
+            } else {
+                currentNs = symbolTable.createNameSpace(currentNs, nsPart, SourceType.USER_DEFINED);
+            }
+        }
+        return new ParsedName(currentNs, parts[parts.length - 1]);
     }
 }
