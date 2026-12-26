@@ -250,7 +250,15 @@ ASSERT_SIZE(struct ground_move, 6);
 // (Team members in the assembly, guest pokémon, etc.)
 // Dungeon mode might also use these entries sometimes
 struct ground_monster {
-    bool is_valid;                 // 0x0: True if the entry is valid
+    // 0x0: flags: 1-byte bitfield
+    bool f_is_valid : 1; // True if the entry is valid
+    // Seems to be true for all new monsters recruited during the current play session,
+    // until the player ends the session by returning to the top menu (for example, by
+    // saving and returning to the top menu from a save point, by saving and then
+    // manually restarting the console, or by quicksaving within a dungeon). It's
+    // probably not saved in the save file?
+    bool f_recruited_this_session : 1;
+    uint8_t flags_unk2 : 6;
     int8_t level;                  // 0x1: Monster level
     struct dungeon_id_8 joined_at; // 0x2
     uint8_t joined_at_floor;       // 0x3: See struct monster::joined_at_floor
