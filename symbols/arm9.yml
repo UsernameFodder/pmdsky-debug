@@ -17163,6 +17163,33 @@ arm9:
         NA: 0x2D4
         JP: 0x2D4
       description: 724*0x1
+    - name: LOWER_MAP_C
+      address:
+        EU: 0x20AF550
+        NA: 0x20AECB0
+        JP: 0x20B00F8
+      length:
+        EU: 0x50
+        NA: 0x50
+        JP: 0x50
+    - name: UPPER_MAP_C
+      address:
+        EU: 0x20AF5D0
+        NA: 0x20AED30
+        JP: 0x20B0178
+      length:
+        EU: 0x50
+        NA: 0x50
+        JP: 0x50
+    - name: CTYPE_MAP_C
+      address:
+        EU: 0x20AF650
+        NA: 0x20AEDB0
+        JP: 0x20B01F8
+      length:
+        EU: 0x100
+        NA: 0x100
+        JP: 0x100
     - name: MEMORY_ALLOCATION_ARENA_GETTERS
       address:
         EU: 0x20AF7A0
@@ -18053,6 +18080,87 @@ arm9:
         EU: 0x20B37E0
         NA: 0x20B2E9C
         JP: 0x20B4710
+    - name: FILES
+      address:
+        EU: 0x20B3818
+        NA: 0x20B2ED4
+        JP: 0x20B4748
+      length:
+        EU: 0xE4
+        NA: 0xE4
+        JP: 0xE4
+    - name: FLOAT_HUGE
+      address:
+        EU: 0x20B38FC
+        NA: 0x20B2FB8
+        JP: 0x20B482C
+      length:
+        EU: 0x4
+        NA: 0x4
+        JP: 0x4
+    - name: FLOAT_NAN
+      address:
+        EU: 0x20B3900
+        NA: 0x20B2FBC
+        JP: 0x20B4830
+      length:
+        EU: 0x4
+        NA: 0x4
+        JP: 0x4
+    - name: DOUBLE_HUGE
+      address:
+        EU: 0x20B3904
+        NA: 0x20B2FC0
+        JP: 0x20B4834
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: LOC_CTYP_C
+      address:
+        EU: 0x20B391C
+        NA: 0x20B2FD8
+        JP: 0x20B484C
+      length:
+        EU: 0x8
+        NA: 0x8
+        JP: 0x8
+    - name: LOC_COLL_C
+      address:
+        EU: 0x20B3924
+        NA: 0x20B2FE0
+        JP: 0x20B4854
+      length:
+        EU: 0x10
+        NA: 0x10
+        JP: 0x10
+    - name: LOC_TIM_C
+      address:
+        EU: 0x20B3934
+        NA: 0x20B2FF0
+        JP: 0x20B4864
+      length:
+        EU: 0x40
+        NA: 0x40
+        JP: 0x40
+    - name: CURRENT_LOCALE
+      address:
+        EU: 0x20B3960
+        NA: 0x20B301C
+        JP: 0x20B4890
+      length:
+        EU: 0xC
+        NA: 0xC
+        JP: 0xC
+    - name: CHAR_COLL_TABLE_C
+      address:
+        EU: 0x20B3A68
+        NA: 0x20B3124
+        JP: 0x20B4998
+      length:
+        EU: 0xC0
+        NA: 0xC0
+        JP: 0xC0
     - name: RAND_SEQUENCE_NUM
       address:
         EU: 0x20B3B68

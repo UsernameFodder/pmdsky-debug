@@ -4783,6 +4783,8 @@ libs:
         NA: 0x2085BD4
         JP: 0x2085EBC
     - name: NotANumber
+      aliases:
+        - "nan"
       address:
         EU: 0x20867E8
         NA: 0x2086450
@@ -4854,6 +4856,8 @@ libs:
         NA: 0x2086B7C
         JP: 0x2086E64
     - name: _msl_strnicmp
+      aliases:
+        - strncasecmp
       address:
         EU:
           - 0x2086FFC
@@ -5053,6 +5057,8 @@ libs:
         NA: 0x2088510
         JP: 0x20887F8
     - name: __vsprintf_internal_slice
+      aliases:
+        - __pformatter
       address:
         EU: 0x208900C
         NA: 0x2088C74
@@ -5068,6 +5074,8 @@ libs:
         r3: ap
         return: number of characters printed, excluding the null-terminator
     - name: TryAppendToSlice
+      aliases:
+        - _string_write
       address:
         EU: 0x2089830
         NA: 0x2089498
@@ -5080,6 +5088,8 @@ libs:
         r2: number of bytes in the data buffer
         return: true
     - name: __vsprintf_internal
+      aliases:
+        - vsnprintf
       address:
         EU: 0x2089874
         NA: 0x20894DC
@@ -5157,6 +5167,11 @@ libs:
         Seed RAND_SEQUENCE_NUM to a given value.
         
         r0: seed
+    - name: _string_read
+      address:
+        EU: 0x208998C
+        NA: 0x20895F4
+        JP: 0x20898DC
     - name: strlen
       address:
         EU: 0x2089A10
@@ -5323,11 +5338,91 @@ libs:
         
         r0: ws
         return: length of ws
+    - name: __ieee754_pow
+      address:
+        EU: 0x208B79C
+        NA: 0x208B404
+        JP: 0x208B6EC
+    - name: copysign
+      address:
+        EU: 0x208C924
+        NA: 0x208C58C
+        JP: 0x208C874
     - name: fabs
       address:
         EU: 0x208C94C
         NA: 0x208C5B4
         JP: 0x208C89C
+    - name: frexp
+      address:
+        EU: 0x208C96C
+        NA: 0x208C5D4
+        JP: 0x208C8BC
+    - name: ldexp
+      address:
+        EU: 0x208CA28
+        NA: 0x208C690
+        JP: 0x208C978
+    - name: pow
+      address:
+        EU: 0x208CC74
+        NA: 0x208C8DC
+        JP: 0x208CBC4
+    - name: __must_round
+      address:
+        EU: 0x208CC80
+        NA: 0x208C8E8
+        JP: 0x208CBD0
+    - name: __dorounddecup
+      address:
+        EU: 0x208CCEC
+        NA: 0x208C954
+        JP: 0x208CC3C
+    - name: __rounddec
+      address:
+        EU: 0x208CD3C
+        NA: 0x208C9A4
+        JP: 0x208CC8C
+    - name: __ull2dec
+      address:
+        EU: 0x208CD7C
+        NA: 0x208C9E4
+        JP: 0x208CCCC
+    - name: __timesdec
+      address:
+        EU: 0x208CE48
+        NA: 0x208CAB0
+        JP: 0x208CD98
+    - name: __str2dec
+      address:
+        EU: 0x208CFCC
+        NA: 0x208CC34
+        JP: 0x208CF1C
+    - name: __two_exp
+      address:
+        EU: 0x208D068
+        NA: 0x208CCD0
+        JP: 0x208CFB8
+    - name: __equals_dec
+      address:
+        EU: 0x208D3EC
+        NA: 0x208D054
+        JP: 0x208D33C
+    - name: __less_dec
+      address:
+        EU: 0x208D4CC
+        NA: 0x208D134
+        JP: 0x208D41C
+    - name: __minus_dec
+      address:
+        EU: 0x208D5AC
+        NA: 0x208D214
+        JP: 0x208D4FC
+    - name: __num2dec_internal
+      address:
+        EU: 0x208D850
+        NA: 0x208D4B8
+        JP: 0x208D7A0
     - name: _num2dec
       address:
         EU: 0x208D9D0
@@ -5338,6 +5433,31 @@ libs:
         EU: 0x208DA78
         NA: 0x208D6E0
         JP: 0x208D9C8
+    - name: __msl_generic_count_bits64
+      address:
+        EU: 0x208E09C
+        NA: 0x208DD04
+        JP: 0x208DFEC
+    - name: __signbitd
+      address:
+        EU: 0x208E130
+        NA: 0x208DD98
+        JP: 0x208E080
+    - name: __fpclassifyd
+      address:
+        EU: 0x208E144
+        NA: 0x208DDAC
+        JP: 0x208E094
+    - name: scalbn
+      address:
+        EU: 0x208E1B4
+        NA: 0x208DE1C
+        JP: 0x208E104
+    - name: stricmp
+      address:
+        EU: 0x208E1E0
+        NA: 0x208DE48
+        JP: 0x208E130
     - name: strcasecmp
       address:
         EU: 0x208E254
@@ -5360,6 +5480,11 @@ libs:
         r2: b (low bits)
         r3: b (high bits)
         return: a + b
+    - name: __dadd_start
+      address:
+        EU: 0x208E270
+        NA: 0x208DED8
+        JP: 0x208E1C0
     - name: _d2f
       address:
         EU: 0x208E578
@@ -5373,6 +5498,21 @@ libs:
         r0: double (low bits)
         r1: double (high bits)
         return: (float)double
+    - name: __f_result_zero
+      address:
+        EU: 0x208E5F8
+        NA: 0x208E260
+        JP: 0x208E548
+    - name: __f_very_tiny_result
+      address:
+        EU: 0x208E658
+        NA: 0x208E2C0
+        JP: 0x208E5A8
+    - name: __f_underflow
+      address:
+        EU: 0x208E668
+        NA: 0x208E2D0
+        JP: 0x208E5B8
     - name: _ll_ufrom_d
       address:
         EU: 0x208E67C
@@ -5402,6 +5542,11 @@ libs:
         
         r0: int
         return: (double)int
+    - name: __d_itod_common
+      address:
+        EU: 0x208E714
+        NA: 0x208E37C
+        JP: 0x208E664
     - name: _dfltu
       address:
         EU: 0x208E748
@@ -5446,6 +5591,11 @@ libs:
         r0: x (low bits)
         r1: x (high bits)
         return: sqrt(x)
+    - name: _drsb
+      address:
+        EU: 0x208EC84
+        NA: 0x208E8EC
+        JP: 0x208EBD4
     - name: _dsub
       address:
         EU: 0x208EC9C
@@ -5463,6 +5613,11 @@ libs:
         r2: b (low bits)
         r3: b (high bits)
         return: a - b
+    - name: __dsub_start
+      address:
+        EU: 0x208ECAC
+        NA: 0x208E914
+        JP: 0x208EBFC
     - name: _fadd
       aliases:
         - __addsf3
@@ -5478,6 +5633,11 @@ libs:
         r0: a
         r1: b
         return: a + b
+    - name: __fadd_start
+      address:
+        EU: 0x208F05C
+        NA: 0x208ECC4
+        JP: 0x208EFAC
     - name: _dgr
       address:
         EU: 0x208F274
@@ -5554,6 +5714,11 @@ libs:
         r0: a
         r1: b
         return: a < b
+    - name: _frdiv
+      address:
+        EU: 0x208F5C0
+        NA: 0x208F228
+        JP: 0x208F510
     - name: _fdiv
       aliases:
         - __divsf3
@@ -5613,6 +5778,11 @@ libs:
         
         r0: int
         return: (float)int
+    - name: __f_itof_common
+      address:
+        EU: 0x208FA48
+        NA: 0x208F6B0
+        JP: 0x208F998
     - name: _ffltu
       aliases:
         - __floatunsisf
@@ -5627,6 +5797,11 @@ libs:
         
         r0: uint
         return: (float)uint
+    - name: __f_utof_common
+      address:
+        EU: 0x208FA88
+        NA: 0x208F6F0
+        JP: 0x208F9D8
     - name: _fmul
       aliases:
         - __mulsf3
@@ -5642,7 +5817,24 @@ libs:
         r0: a
         r1: b
         return: a * b
+    - name: _f_result_inf
+      address:
+        EU: 0x208FC64
+        NA: 0x208F8CC
+        JP: 0x208FBB4
+    - name: _f_result_x_nan
+      address:
+        EU: 0x208FC70
+        NA: 0x208F8D8
+        JP: 0x208FBC0
+    - name: __f_result_invalid
+      address:
+        EU: 0x208FC78
+        NA: 0x208F8E0
+        JP: 0x208FBC8
     - name: sqrtf
+      aliases:
+        - _fsqrt
       address:
         EU: 0x208FCAC
         NA: 0x208F914
@@ -5652,6 +5844,11 @@ libs:
         
         r0: x
         return: sqrt(x)
+    - name: _frsb
+      address:
+        EU: 0x208FD90
+        NA: 0x208F9F8
+        JP: 0x208FCE0
     - name: _fsub
       aliases:
         - __subsf3
@@ -5667,6 +5864,11 @@ libs:
         r0: a
         r1: b
         return: a - b
+    - name: __fsub_start
+      address:
+        EU: 0x208FDA8
+        NA: 0x208FA10
+        JP: 0x208FCF8
     - name: _ll_mod
       address:
         EU: 0x2090014
@@ -5846,6 +6048,31 @@ libs:
         Meant to do set up for floating point calculations? Does nothing.
         
         No params.
+    - name: sys_writec
+      address:
+        EU: 0x2090B8C
+        NA: 0x20907F4
+        JP: 0x2090ADC
+    - name: sys_readc
+      address:
+        EU: 0x2090BA0
+        NA: 0x2090808
+        JP: 0x2090AF0
+    - name: __read_console
+      address:
+        EU: 0x2090BB4
+        NA: 0x209081C
+        JP: 0x2090B04
+    - name: __write_console
+      address:
+        EU: 0x2090C04
+        NA: 0x209086C
+        JP: 0x2090B54
+    - name: __close_console
+      address:
+        EU: 0x2090C38
+        NA: 0x20908A0
+        JP: 0x2090B88
     - name: _call_static_initializers
       address:
         EU: 0x2090C40

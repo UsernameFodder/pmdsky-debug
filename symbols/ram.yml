@@ -906,6 +906,51 @@ ram:
         EU: 0x22BBF54
         NA: 0x22BB614
         JP: 0x22BCDB4
+    - name: CS_ID
+      address:
+        EU: 0x22BCF90
+        NA: 0x22BC650
+        JP: 0x22BDDF0
+      length:
+        EU: 0x24
+        NA: 0x24
+        JP: 0x24
+    - name: CS_REF
+      address:
+        EU: 0x22BCFB4
+        NA: 0x22BC674
+        JP: 0x22BDE14
+      length:
+        EU: 0x24
+        NA: 0x24
+        JP: 0x24
+    - name: CS
+      address:
+        EU: 0x22BCFD8
+        NA: 0x22BC698
+        JP: 0x22BDE38
+      length:
+        EU: 0xD8
+        NA: 0xD8
+        JP: 0xD8
+    - name: ERRNO
+      address:
+        EU: 0x22BD3B0
+        NA: 0x22BCA70
+        JP: 0x22BE210
+      length:
+        EU: 0x4
+        NA: 0x4
+        JP: 0x4
+    - name: GLOBAL_DESTRUCTOR_CHAIN
+      address:
+        EU: 0x22BD3B4
+        NA: 0x22BCA74
+        JP: 0x22BE214
+      length:
+        EU: 0x4
+        NA: 0x4
+        JP: 0x4
     - name: GROUND_MEMORY_ARENA_1_PTR
       address:
         NA: 0x2324CB4

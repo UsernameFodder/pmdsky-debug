@@ -1815,4 +1815,43 @@ struct temporary_string_buffers {
 };
 ASSERT_SIZE(struct temporary_string_buffers, 8192);
 
+struct loc_time_cmpt {
+    char cmpt_name[8];
+    uint8_t* am_pm;
+    uint8_t* date_time_format;
+    uint8_t* twelve_hr_format;
+    uint8_t* date_format;
+    uint8_t* time_format;
+    uint8_t* day_names;
+    uint8_t* month_names;
+    uint8_t* time_zone;
+};
+ASSERT_SIZE(struct loc_time_cmpt, 40);
+
+struct loc_coll_cmpt {
+    char cmpt_name[8];
+    int32_t char_start_value;
+    int32_t char_coll_tab_size;
+    int16_t char_spec_accents;
+    undefined2 field_0x12;
+    uint16_t* char_coll_table_ptr;
+    uint16_t* wchar_coll_seq_ptr;
+};
+ASSERT_SIZE(struct loc_coll_cmpt, 28);
+
+struct loc_ctype_cmpt {
+    char cmpt_name[8];
+    uint16_t* ctype_map_ptr;
+    uint8_t* upper_map_ptr;
+    uint8_t* lower_map_ptr;
+};
+ASSERT_SIZE(struct loc_ctype_cmpt, 20);
+
+struct locale {
+    struct _loc_time_cmpt* time_cmpt_ptr;
+    struct _loc_coll_cmpt* coll_cmpt_ptr;
+    struct _loc_ctype_cmpt* ctype_cmpt_ptr;
+};
+ASSERT_SIZE(struct locale, 12);
+
 #endif

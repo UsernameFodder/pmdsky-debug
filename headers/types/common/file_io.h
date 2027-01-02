@@ -137,4 +137,54 @@ struct bg_list_entry {
 };
 ASSERT_SIZE(struct bg_list_entry, 110);
 
+struct file_modes {
+    uint32_t open_mode : 2;
+    uint32_t io_mode : 3;
+    uint32_t buffer_mode : 2;
+    uint32_t file_kind : 3;
+    uint32_t binary_io : 1;
+    undefined field_0x1 : 5;
+    undefined2 field_0x2;
+};
+ASSERT_SIZE(struct file_modes, 4);
+
+struct file_state {
+    uint32_t io_state : 3;
+    uint32_t free_buffer : 1;
+    undefined field_0x0 : 4;
+    uint8_t eof;
+    uint8_t error;
+    undefined field_0x3;
+};
+ASSERT_SIZE(struct file_state, 4);
+
+// This struct is simply named _FILE within MSL_C, but it is named msl_c_file here to distinguish it
+// from other file structs in this header.
+struct msl_c_file {
+    uint32_t handle;
+    struct file_modes mode;
+    struct file_state state;
+    uint8_t is_dynamically_allocated;
+    uint8_t char_buffer;
+    uint8_t char_buffer_overflow;
+    undefined field_0xf;
+    uint8_t ungetc_buffer[2];
+    uint8_t ungetwc_buffer[2];
+    uint32_t position;
+    uint8_t* buffer;
+    uint32_t buffer_size;
+    uint8_t* buffer_ptr;
+    uint32_t buffer_len;
+    uint32_t buffer_alignment;
+    uint32_t saved_buffer_len;
+    uint32_t buffer_pos;
+    int32_t (*position_proc)(uint32_t file, uint32_t* position, uint32_t mode, void* ref_con);
+    int32_t (*read_proc)(uint32_t file, uint8_t* buff, uint32_t* count, void* ref_con);
+    int32_t (*write_proc)(uint32_t file, uint8_t* buff, uint32_t* count, void* ref_con);
+    int32_t (*close_proc)(uint32_t file);
+    void* ref_con;
+    struct msl_c_file* next_file_struct;
+};
+ASSERT_SIZE(struct msl_c_file, 76);
+
 #endif
