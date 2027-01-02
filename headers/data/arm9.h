@@ -240,6 +240,9 @@ extern struct trig_values TRIG_TABLE[4096];
 extern fx16_14 FX_ATAN_IDX_TABLE[129];
 extern int16_t TEX_PLTT_START_ADDR_TABLE[8];
 extern int16_t TEX_START_ADDR_TABLE[48];
+extern const uint16_t LOWER_MAP_C[128];
+extern const uint8_t UPPER_MAP_C[128];
+extern const uint8_t CTYPE_MAP_C[128];
 extern struct mem_arena_getters MEMORY_ALLOCATION_ARENA_GETTERS;
 extern uint16_t PRNG_SEQUENCE_NUM;
 extern enum overlay_group_id LOADED_OVERLAY_GROUP_0;
@@ -314,6 +317,11 @@ extern sound_lfo_waveform_callback LFO_WAVEFORM_CALLBACKS[16];
 extern bool IS_DISP_ON;
 extern uint32_t GXI_DMA_ID;
 extern uint32_t OSI_CONSOLE_TYPE_CACHE;
+extern struct msl_c_file FILES[3];
+extern int32_t FLOAT_HUGE;
+extern int32_t FLOAT_NAN;
+extern int32_t DOUBLE_HUGE;
+extern struct locale CURRENT_LOCALE;
 extern uint32_t RAND_SEQUENCE_NUM;
 
 #endif
